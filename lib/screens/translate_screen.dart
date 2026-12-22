@@ -76,7 +76,7 @@ class _TranslateScreenState extends State<TranslateScreen>
     }
     _apiKey.text = txt;
     _keyLoaded = true;
-    await provider.updateConfig(provider.config.copyWith(groqApiKey: txt));
+    provider.updateConfig(provider.config.copyWith(groqApiKey: txt));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('تم لصق وحفظ مفتاح Groq بنجاح')),
@@ -115,7 +115,7 @@ class _TranslateScreenState extends State<TranslateScreen>
             _keyServerUrl = '';
             _keyServerErr = '';
           });
-          await provider.updateConfig(provider.config.copyWith(groqApiKey: k));
+          provider.updateConfig(provider.config.copyWith(groqApiKey: k));
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
